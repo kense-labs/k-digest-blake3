@@ -7,5 +7,9 @@ fn main() {
     assert(a[..] == empty[..] && b[..] == abc[..]);
     var h = digest_blake3::State { .. }; digest_blake3::update_hash(h, "a"); digest_blake3::update_hash(h, "bc");
     let c = digest_blake3::finish(h); assert(c[..] == abc[..]);
+    var big = str(""); for i in 3000 { big.push((i % 251) as u8); }
+    let d1 = digest_blake3::hash_tree(big);
+    var hb = digest_blake3::State { .. }; digest_blake3::update_hash(hb, big[..1500]); digest_blake3::update_hash(hb, big[1500..]);
+    let d2 = digest_blake3::finish(hb); assert(d1[..] == d2[..]);
     print("E2E OK");
 }
