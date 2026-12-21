@@ -11,5 +11,10 @@ fn main() {
     let d1 = digest_blake3::hash_tree(big);
     var hb = digest_blake3::State { .. }; digest_blake3::update_hash(hb, big[..1500]); digest_blake3::update_hash(hb, big[1500..]);
     let d2 = digest_blake3::finish(hb); assert(d1[..] == d2[..]);
+    let d64 = digest_blake3::hash_tree(big[..64]);
+    var h64 = digest_blake3::State { .. }; digest_blake3::update_hash(h64, big[..64]); digest_blake3::update_hash(h64, big[64..128]);
+    let d128a = digest_blake3::finish(h64); assert(d128a[..] == digest_blake3::hash_tree(big[..128])[..] && d64[0] == 78);
+    var h65 = digest_blake3::State { .. }; digest_blake3::update_hash(h65, big[..32]); digest_blake3::update_hash(h65, big[32..100]);
+    assert(digest_blake3::finish(h65)[..] == digest_blake3::hash_tree(big[..100])[..]);
     print("E2E OK");
 }
